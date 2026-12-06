@@ -1,0 +1,61 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_printf.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: kwiktori <kwiktori@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/30 10:50:21 by kwiktori          #+#    #+#             */
+/*   Updated: 2026/11/30 10:50:30 by kwiktori         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "ft_printf.h"
+
+static int	check_specifier(const char specifier, va_list args)
+{
+	int	len;
+
+	len = 0;
+	if (specifier == 'c')
+		len = len + print_char(va_arg(args, int));
+	else if (specifier == 's')
+		len = len + print_str(va_arg(args, char *));
+	else if (specifier == 'd' || specifier == 'i')
+		len = len + print_nb(va_arg(args, int));
+	else if (specifier == 'u')
+		len = len + print_unigned(va_arg(args, unsigned int));
+	else if (specifier == 'x' || specifier == 'X')
+		len = len + print_hex(va_arg(args, unsigned int), specifier);
+	else if (specifier == 'p')
+		len = len + print_ptr(va_arg(args, unsigned long));
+	else if (specifier == '%')
+		len = len + print_char('%');
+	else
+		print_char(specifier);
+	return (len);
+}
+
+int	ft_printf(const char *str, ...)
+{
+	int		i;
+	int		len;
+	va_list	args;
+
+	i = 0;
+	len = 0;
+	va_start(args, str);
+	while (str[i])
+	{
+		if (str[i] == '%')
+		{
+			len = len + check_specifier(str[i + 1], args);
+			i++;
+		}
+		else
+			len = len + print_char(str[i]);
+		i++;
+	}
+	va_end(args);
+	return (len);
+}
