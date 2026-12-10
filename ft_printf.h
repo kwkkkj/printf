@@ -14,16 +14,14 @@
 # define FT_PRINTF_H
 
 # include <stdarg.h>
-# include <stddef.h>
 # include <unistd.h>
-# include <stdlib.h>
 
-int	ft_printf(const char *str, ...);
-int	print_char(int c);
-int	print_str(char *str);
-int	print_nb(int n);
-int	print_unigned(unsigned int n);
-int	print_hex(unsigned long int v, char specifier);
-int	print_ptr(unsigned long p);
+int	ft_printf(const char *format, ...);
+int	print_char(char c);
+int	print_str(char *s);
+int	print_nb(int nb);
+int	print_unsigned(unsigned int nb);
+int	print_hex(unsigned int nb, char format);
+int	print_ptr(unsigned long ptr);
 
 #endif

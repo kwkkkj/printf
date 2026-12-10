@@ -6,7 +6,7 @@
 #    By: kwiktori <kwiktori@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/30 10:14:38 by kwiktori          #+#    #+#              #
-#    Updated: 2026/11/30 10:14:40 by kwiktori         ###   ########.fr        #
+#    Updated: 2026/12/10 11:40:30 by kwiktori         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -15,25 +15,17 @@ NAME = libftprintf.a
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
 
-AR = ar
-ARFLAGS = rcs
-
-SRCS = ft_printf.c \
-       ft_putchar.c \
-       ft_putstr.c \
-       ft_putnbr.c \
-       ft_putunsigned.c \
-       ft_puthex.c \
-       ft_putpointer.c
-
+SRCS = ft_printf.c print_char.c print_str.c \
+	print_nb.c print_hex.c print_ptr.c \
+	print_unsigned.c ft_strchr.c
 OBJS = $(SRCS:.c=.o)
 
 all: $(NAME)
 
 $(NAME): $(OBJS)
-	$(AR) $(ARFLAGS) $(NAME) $(OBJS)
+	ar rcs $(NAME) $(OBJS)
 
-%.o: %.c
+%.o: %.c ft_printf.h
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:

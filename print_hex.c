@@ -6,24 +6,42 @@
 /*   By: kwiktori <kwiktori@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 11:05:43 by kwiktori          #+#    #+#             */
-/*   Updated: 2026/11/30 11:09:03 by kwiktori         ###   ########.fr       */
+/*   Updated: 2026/12/10 11:43:19 by kwiktori         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-int	print_hex(unsigned int nb, char specifier)
+int	print_hex(unsigned int n, char format)
 {
-	char	*base;
 	int		len;
+	char	*base;
 
-	len = 0;
-	if (specifier == 'X')
-		base = "0123456789ABCDEF";
-	else
+	if (format == 'x')
 		base = "0123456789abcdef";
-	if (nb >= 16)
-		len = len + print_hex(nb / 16, specifier);
-	len = len + print_char(base[nb % 16]);
+	else
+		base = "0123456789ABCDEF";
+	len = 0;
+	if (n >= 16)
+		len += print_hex(n / 16, format);
+	len += print_char(base[n % 16]);
 	return (len);
 }
+
+// #include "ft_printf.h"
+// int	main(void)
+// {
+// 	print_hex(42, 'x');
+// 	print_char('\n');
+
+// 	print_hex(255, 'x');
+// 	print_char('\n');
+
+// 	print_hex(255, 'X');
+// 	print_char('\n');
+
+// 	print_hex(0, 'x');
+// 	print_char('\n');
+
+// 	return (0);
+// }

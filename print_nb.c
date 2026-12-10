@@ -6,7 +6,7 @@
 /*   By: kwiktori <kwiktori@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 10:41:06 by kwiktori          #+#    #+#             */
-/*   Updated: 2026/11/30 10:59:09 by kwiktori         ###   ########.fr       */
+/*   Updated: 2026/12/10 11:22:38 by kwiktori         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,3 +29,19 @@ int	print_nb(int nb)
 	len = len + print_char((n % 10) + '0');
 	return (len);
 }
+
+// #include "ft_printf.h"
+// int	main(void)
+// {
+// 	print_nb(42);
+// 	print_char('\n');
+// 	print_nb(-42);
+// 	print_char('\n');
+// 	print_nb(0);
+// 	print_char('\n');
+// 	print_nb(2147483647);
+// 	print_char('\n');
+// 	print_nb(-2147483648);
+// 	print_char('\n');
+// 	return (0);
+// }
